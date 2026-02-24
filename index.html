@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Panel</title>
+<style>
+body{
+background:#000;color:white;
+font-family:Arial;margin:0;
+}
+.container{
+max-width:420px;
+margin:auto;
+padding:15px;
+text-align:center;
+}
+img{
+width:150px;height:150px;
+border-radius:50%;
+margin:20px auto;
+display:block;
+}
+.btn{
+width:100%;
+padding:14px;
+margin:8px 0;
+background:gold;
+border:none;
+border-radius:10px;
+font-size:16px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<img id="logo">
+<h3 id="mainText"></h3>
+<p id="tiktok"></p>
+
+<div id="buttons"></div>
+
+<button class="btn" onclick="openLink('telegram')">Telegram</button>
+<button class="btn" onclick="openLink('youtube')">YouTube</button>
+
+</div>
+
+<script>
+logo.src=localStorage.getItem("logo")||"";
+mainText.innerText=localStorage.getItem("mainText")||"";
+tiktok.innerText=localStorage.getItem("tiktok")||"";
+
+let arr=JSON.parse(localStorage.getItem("buttons")||"[]");
+arr.forEach(b=>{
+ let btn=document.createElement("button");
+ btn.className="btn";
+ btn.innerText=b.name;
+ btn.onclick=()=>window.open(b.link);
+ buttons.appendChild(btn);
+});
+
+function openLink(type){
+ window.open(localStorage.getItem(type));
+}
+</script>
+</body>
+</html>
